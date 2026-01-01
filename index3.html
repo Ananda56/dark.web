@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cyberpunk Game ID Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --dark-red: #8B0000;
+      --neon-red: #ff1a1a;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: var(--bg-black);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0,0,0,0.8);
+      border-bottom: 1px solid var(--dark-red);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      color: var(--neon-red);
+      text-shadow: 0 0 10px var(--neon-red);
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-red);
+      text-shadow: 0 0 8px var(--neon-red);
+    }
+
+    .login-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--neon-red);
+      background: transparent;
+      color: var(--neon-red);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--neon-red);
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: var(--neon-red);
+      color: #000;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero-logo {
+      width: 120px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 15px #ff1a1a);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--neon-red);
+      text-shadow: 0 0 20px var(--neon-red);
+    }
+
+    .hero p {
+      margin-top: 20px;
+      color: #ccc;
+      max-width: 600px;
+    }
+
+    .cta-btn {
+      margin-top: 40px;
+      padding: 15px 40px;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      background: var(--dark-red);
+      color: #fff;
+      box-shadow: 0 0 20px var(--neon-red);
+      transition: 0.3s;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px var(--neon-red);
+    }
+
+    /* ===== Product Section ===== */
+    .products {
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.4s;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 0 25px var(--neon-red);
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      color: var(--neon-red);
+      margin: 10px 0;
+    }
+
+    .buy-btn {
+      padding: 10px 25px;
+      background: transparent;
+      border: 1px solid var(--neon-red);
+      color: var(--neon-red);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buy-btn:hover {
+      background: var(--neon-red);
+      color: #000;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 40px;
+      text-align: center;
+      background: rgba(0,0,0,0.9);
+      border-top: 1px solid var(--dark-red);
+    }
+
+    footer p {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Auth Modal ===== */
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .auth-box {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,0,0,0.4);
+      padding: 30px;
+      width: 320px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px #ff1a1a;
+      text-align: center;
+    }
+
+    .auth-box h2 {
+      color: #ff1a1a;
+      margin-bottom: 20px;
+    }
+
+    .auth-box input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      background: #000;
+      border: 1px solid #8B0000;
+      color: #fff;
+    }
+
+    .auth-box button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #8B0000;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .switch {
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .switch span {
+      color: #ff1a1a;
+      cursor: pointer;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">DARK WEB?</div>
+    <div class="nav-links">
+      <a href="#">หน้าแรก</a>
+      <a href="#">หมวดหมู่เกม</a>
+      <a href="#">วิธีซื้อ</a>
+      <a href="#">ติดต่อเรา</a>
+    </div>
+    <button class="login-btn">เข้าสู่ระบบ</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- เพิ่มโลโก้ -->
+    <img src="logo.png" alt="Logo" class="hero-logo">
+    <h1>WELCOME TO DARK WEB</h1>
+    <p>แหล่งรวม ของอันตราย สายดาร์คต้องไม่พลาด</p>
+    <button class="cta-btn">เลือกซื้อของจากDarkWeb</button>
+  </section>
+
+  <!-- Product Section -->
+  <section class="products">
+    <div class="card">
+      <img src="https://via.placeholder.com/300x180" alt="สินค้า">
+      <h3>เนื้อหมา</h3>
+      <p class="price">฿1,500</p>
+      <button class="buy-btn">สั่งซื้อ</button>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x180" alt="สินค้า">
+      <h3>กระดอลิง</h3>
+      <p class="price">฿2,900</p>
+      <button class="buy-btn">สั่งซื้อ</button>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x180" alt="สินค้า">
+      <h3>กระหรี่เบอตอง</h3>
+      <p class="price">฿890</p>
+      <button class="buy-btn">สั่งซื้อ</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>ติดต่อเรา: Line @redneonid | Facebook: Red Neon ID</p>
+    <p>รองรับการชำระเงิน: TrueMoney, PromptPay, Bank Transfer</p>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="auth-modal">
+    <div class="auth-box">
+      <h2 id="authTitle">เข้าสู่ระบบ</h2>
+      <input type="email" id="email" placeholder="อีเมล">
+      <input type="password" id="password" placeholder="รหัสผ่าน">
+      <button onclick="login()">เข้าสู่ระบบ</button>
+      <p class="switch">
+        ยังไม่มีบัญชี? <span onclick="showRegister()">สมัครสมาชิก</span>
+      </p>
+      <p class="switch">
+        <span onclick="showForgot()">ลืมรหัสผ่าน</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- เพิ่ม Script ที่นี่ -->
+  <script>
+    // JavaScript สำหรับ Modal และการสมัครสมาชิก / เข้าสู่ระบบ
+    const modal = document.getElementById("authModal");
+    const title = document.getElementById("authTitle");
+
+    document.querySelector(".login-btn").onclick = () => {
+      modal.style.display = "flex";
+    };
+
+    function showRegister() {
+      title.innerText = "สมัครสมาชิก";
+    }
+
+    function showForgot() {
+      title.innerText = "ลืมรหัสผ่าน";
+      alert("ระบบจะส่งอีเมลรีเซ็ตรหัสผ่าน");
+    }
+
+    function login() {
+      const email = document.getElementById("email").value;
+      alert("เข้าสู่ระบบสำเร็จ (ตัวอย่าง)");
+      modal.style.display = "none";
+    }
+
+    // ส่งอีเมลจริง (Forgot Password)
+    function sendResetEmail(email) {
+      emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+        user_email: email,
+        reset_link: "https://yourwebsite.com/reset-password"
+      }).then(
+        () => alert("ส่งอีเมลเรียบร้อย"),
+        () => alert("ส่งอีเมลไม่สำเร็จ")
+      );
+    }
+  </script>
+
+</body>
+</html>
